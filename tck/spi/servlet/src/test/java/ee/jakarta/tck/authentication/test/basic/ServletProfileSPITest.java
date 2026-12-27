@@ -1668,7 +1668,9 @@ public class ServletProfileSPITest extends ArquillianBase {
 
       assertTrue(logProcessor.verifyLogContains(strAuthCtxt, strValReq));
 
-      boolean bIs115Compatible = true;
+      // Whether the Servlet container is a Jakarta Authorization compatible container. Only such a container
+      // has to pass the jakarta.security.jacc.PolicyContext key, any other container must not pass it.
+      boolean bIs115Compatible = Boolean.parseBoolean(System.getProperty("servlet.is.jsr115.compatible", "true"));
 
       // ONLY if we are Jakarta Authorization compatible, we want to make an additional key test
       if (bIs115Compatible) {
@@ -1689,7 +1691,7 @@ public class ServletProfileSPITest extends ArquillianBase {
           // assertion JASPIC:SPEC:103 is met (e.g. non-null clientSubject used in
           // CallerPrincipalCallback)
           String strMsg1 = "In HttpServlet : ServerRuntime CallerPrincipalCallback";
-          strMsg1 += " called for profile=HttpServlet for servletPath=" + servletPath;
+          strMsg1 += " called for profile=HttpServlet for servletPath=" + contextPath + "/" + servletPath;
           strMsg1 += " subject=non-null principal set = j2ee";
 
           assertTrue(logProcessor.verifyLogContains(strMsg1));

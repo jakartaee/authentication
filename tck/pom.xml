@@ -120,6 +120,12 @@
         <skipJACC>false</skipJACC>
         <skipSOAP>true</skipSOAP>
 
+        <!--
+            Whether the Servlet container is a Jakarta Authorization compatible container. Set to false for a container that
+            is not, so /spi doesn't require the jakarta.security.jacc.PolicyContext key.
+        -->
+        <servlet.is.jsr115.compatible>true</servlet.is.jsr115.compatible>
+
         <resultlistener.home>${maven.multiModuleProjectDirectory}/target</resultlistener.home>
         <maven.test.skip>false</maven.test.skip>
         <skipTests>false</skipTests>
@@ -357,6 +363,7 @@
                     </properties>
                     <systemPropertyVariables>
                         <resultlistener.home>${resultlistener.home}</resultlistener.home>
+                        <servlet.is.jsr115.compatible>${servlet.is.jsr115.compatible}</servlet.is.jsr115.compatible>
                         <!-- 
                             Don't print results in the listener, since it will show up too early in the log.
                             We use the groovy-maven-plugin defined below to print in the verify phase.
@@ -850,6 +857,7 @@
                 <skipCDI>true</skipCDI>
                 <skipJSF>true</skipJSF>
                 <skipJACC>true</skipJACC>
+                <servlet.is.jsr115.compatible>false</servlet.is.jsr115.compatible>
                 <skipSOAP>true</skipSOAP>
             </properties>
 
@@ -886,6 +894,7 @@
                 <skipCDI>true</skipCDI>
                 <skipJSF>true</skipJSF>
                 <skipJACC>true</skipJACC>
+                <servlet.is.jsr115.compatible>false</servlet.is.jsr115.compatible>
                 <skipSOAP>true</skipSOAP>
             </properties>
 
