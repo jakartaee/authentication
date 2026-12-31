@@ -1670,10 +1670,10 @@ public class ServletProfileSPITest extends ArquillianBase {
 
       // Whether the Servlet container is a Jakarta Authorization compatible container. Only such a container
       // has to pass the jakarta.security.jacc.PolicyContext key, any other container must not pass it.
-      boolean bIs115Compatible = Boolean.parseBoolean(System.getProperty("servlet.is.jsr115.compatible", "true"));
+      boolean isAuthorizationCompatible = Boolean.parseBoolean(System.getProperty("servlet.is.jakarta.authorization.compatible", "true"));
 
       // ONLY if we are Jakarta Authorization compatible, we want to make an additional key test
-      if (bIs115Compatible) {
+      if (isAuthorizationCompatible) {
           String HDR = "layer=HttpServlet appContext=" + appContext;
           String str1 = HDR + " Key=jakarta.security.jacc.PolicyContext does exist thus 115 compatible";
 
